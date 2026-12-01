@@ -171,11 +171,11 @@ Both methods return plain arrays (not entity objects), so results can be returne
 
 ## Important Notes
 
-The database is distributed by Correos de México with the following clause:
+This package does not ship the postal code catalog; you download it yourself from Correos de México. The catalog is distributed with the following clause:
 
-> *El Catálogo Nacional de Códigos Postales, es elaborado por Correos de México y se proporciona en forma gratuita para uso particular, no estando permitida su comercialización, total o parcial, ni su distribución a terceros bajo ningún concepto.*
+> *El Catálogo Nacional de Códigos Postales, es elaborado por el Servicio Postal Mexicano y se proporciona en forma gratuita, no estando permitida su comercialización, total o parcial.*
 
-The database has also been released under the [LIBRE USO MX](https://datos.gob.mx/libreusomx) license.
+In short, the catalog is free to use, but it may not be sold, in whole or in part. The MIT license below covers only this package's source code, not the catalog data. Make sure your use of the data complies with these terms.
 
 ## Source
 
