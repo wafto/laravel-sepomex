@@ -48,7 +48,9 @@ This will create a configuration file at `config/sepomex.php` where you can cust
 
 ### 2. Download Source File
 
-Download the official SEPOMEX catalog from [Correos de México](https://www.correosdemexico.gob.mx/SSLServicios/ConsultaCP/CodigoPostal_Exportar.aspx) and save it to your `storage` directory as `cpdescarga.txt`.
+Download the official SEPOMEX catalog from [Correos de México](https://www.correosdemexico.gob.mx/sslservicios/consultacp/CodigoPostal_Exportar.aspx). The page offers several export formats; make sure to export the **TXT** version, since the import command only reads the pipe-delimited text file (the Excel and XML exports are not supported).
+
+Save the exported file to your `storage` directory as `cpdescarga.txt`.
 
 The file path should match the `source_file` setting in your configuration.
 
@@ -178,7 +180,7 @@ The database has also been released under the [LIBRE USO MX](https://datos.gob.m
 ## Source
 
 > **"Catálogo Nacional de Códigos Postales"** publicado por Correos de México.
-> Disponible en [https://www.correosdemexico.gob.mx/SSLServicios/ConsultaCP/CodigoPostal_Exportar.aspx](https://www.correosdemexico.gob.mx/SSLServicios/ConsultaCP/CodigoPostal_Exportar.aspx)
+> Disponible en [https://www.correosdemexico.gob.mx/sslservicios/consultacp/CodigoPostal_Exportar.aspx](https://www.correosdemexico.gob.mx/sslservicios/consultacp/CodigoPostal_Exportar.aspx)
 
 ## License
 
