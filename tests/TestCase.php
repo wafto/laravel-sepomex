@@ -45,6 +45,6 @@ abstract class TestCase extends \Orchestra\Testbench\TestCase
             'prefix' => '',
         ]);
 
-        $app['config']->set('sepomex.source_file', __DIR__.'/files/test.txt');
+        $app['config']->set('sepomex.source_file', __DIR__.'/files/CPdescarga_test.txt');
     }
 }

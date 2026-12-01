@@ -22,7 +22,7 @@ it('returns states array', function () {
     $repo = new CachedRepository(new DatabaseRepository(new Sepomex), app(Repository::class));
     $states = $repo->getStates();
 
-    expect($states)->toHaveCount(3);
+    expect($states)->toHaveCount(32);
 });
 
 it('works with cache stores that do not support tags', function () {
@@ -31,7 +31,7 @@ it('works with cache stores that do not support tags', function () {
 
     $repo = app(CachedRepository::class);
 
-    expect($repo->getStates())->toHaveCount(3)
+    expect($repo->getStates())->toHaveCount(32)
         ->and($repo->getByPostal('11590'))->not->toBeEmpty();
 
     cache()->store('file')->flush();
@@ -41,13 +41,13 @@ it('serves stale data until flushed', function () {
     $this->artisan('sepomex:import', ['--chunk' => '50']);
 
     $repo = app(CachedRepository::class);
-    expect($repo->getStates())->toHaveCount(3);
+    expect($repo->getStates())->toHaveCount(32);
 
     Sepomex::query()->insert(['d_codigo' => '99999', 'c_estado' => 99, 'd_estado' => 'Nuevo']);
-    expect($repo->getStates())->toHaveCount(3);
+    expect($repo->getStates())->toHaveCount(32);
 
     $repo->flush();
-    expect($repo->getStates())->toHaveCount(4);
+    expect($repo->getStates())->toHaveCount(33);
 });
 
 it('flushes the cache after importing', function () {

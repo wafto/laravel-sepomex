@@ -16,5 +16,5 @@ it('gets states array via facade', function () {
 
     $states = Sepomex::getStates();
 
-    expect($states)->toHaveCount(3);
+    expect($states)->toHaveCount(32);
 });

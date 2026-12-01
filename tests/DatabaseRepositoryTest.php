@@ -19,7 +19,7 @@ it('returns states array', function () {
     $repo = new DatabaseRepository(new Sepomex);
     $states = $repo->getStates();
 
-    expect($states)->toHaveCount(3);
+    expect($states)->toHaveCount(32);
 });
 
 it('returns settlements as plain arrays matching the contract shape', function () {
@@ -47,4 +47,14 @@ it('returns states as plain id and name arrays', function () {
         expect($state)->toBeArray()->toHaveKeys(['id', 'name'])
             ->and($state['id'])->toBeInt();
     }
+});
+
+it('converts the iso-8859-1 source file to utf-8', function () {
+    $this->artisan('sepomex:import', ['--chunk' => '50']);
+
+    $settlements = (new DatabaseRepository(new Sepomex))->getByPostal('67200');
+    $names = array_column(array_column($settlements, 'location'), 'name');
+
+    expect($settlements[0]['state']['name'])->toBe('Nuevo León')
+        ->and($names)->toContain('Evolución');
 });

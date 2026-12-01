@@ -6,8 +6,8 @@ it('runs the import command successfully', function () {
     $this->artisan('sepomex:import', ['--chunk' => '50'])
         ->expectsOutput('Clearing table...')
         ->expectsOutput('Table cleared.')
-        ->expectsOutput('Parsing [403] rows from file...')
-        ->expectsOutput("Inserted [403] rows from [403] file lines in sepomex table.\n")
+        ->expectsOutput('Parsing [7814] rows from file...')
+        ->expectsOutput("Inserted [7814] rows from [7814] file lines in sepomex table.\n")
         ->expectsOutput('Cache cleared.')
         ->assertExitCode(0);
 });
@@ -51,7 +51,7 @@ it('fails without touching existing data when the file has a malformed row', fun
     $before = Sepomex::query()->count();
 
     $path = tempnam(sys_get_temp_dir(), 'sepomex');
-    file_put_contents($path, implode("\n", array_slice(file(__DIR__.'/files/test.txt', FILE_IGNORE_NEW_LINES), 0, 5))."\n01000|extra|columns\n");
+    file_put_contents($path, implode("\n", array_slice(file(__DIR__.'/files/CPdescarga_test.txt', FILE_IGNORE_NEW_LINES), 0, 5))."\n01000|extra|columns\n");
     config(['sepomex.source_file' => $path]);
 
     $this->artisan('sepomex:import', ['--chunk' => '2'])
