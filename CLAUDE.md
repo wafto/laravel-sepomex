@@ -51,6 +51,8 @@ All entities implement `Arrayable` for easy serialization.
 
 The `sepomex:import` artisan command reads the SEPOMEX text file (pipe-delimited, iso-8859-1 encoded) and batch-inserts into the database. The `--chunk` option controls batch size.
 
+**Never modify, reformat, re-encode, truncate, or delete the data rows of `data/CPdescarga.txt`.** It is the official catalog exported from Correos de México (TXT format, iso-8859-1, CRLF line endings) and its rows must stay exactly as downloaded. The only allowed change is line 1: the original disclaimer is replaced with the text `SEPOMEX` (the importer skips that line). Apply the same replacement to the test fixture `tests/files/CPdescarga_test.txt`, which is a ~5% sample of the catalog (every 20th postal code, plus 11590 and 67200 used by the tests).
+
 ### Testing
 
-Tests use Orchestra Testbench with SQLite in-memory database. Test data file is at `tests/files/test.txt`.
+Tests use Orchestra Testbench with SQLite in-memory database. Test data file is at `tests/files/CPdescarga_test.txt`.
